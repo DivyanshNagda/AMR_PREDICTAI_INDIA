@@ -1,0 +1,58 @@
+{
+  "version": "0.4.0-ncbi",
+  "output_dir": "output/real_india_ncbi",
+  "download": {
+    "enabled": true,
+    "source": "ncbi",
+    "email": "divyansh.nagda@example.com",
+    "country": "any",
+    "limit_per_organism": 35,
+    "organisms": [
+      "Escherichia coli",
+      "Klebsiella pneumoniae",
+      "Staphylococcus aureus",
+      "Acinetobacter baumannii",
+      "Pseudomonas aeruginosa",
+      "Enterococcus faecium"
+    ]
+  },
+  "prepare_real_data": {
+    "enabled": true,
+    "ast_csv": "data/manual_ast_curation/curated_long.csv",
+    "sequence_dir": "output/real_india_ncbi/01_raw_genomes",
+    "output_metadata_csv": "output/real_india_ncbi/01_raw_genomes/metadata_real.csv",
+    "output_quality_report_json": "output/real_india_ncbi/01_raw_genomes/metadata_quality_report.json",
+    "output_ast_normalized_csv": "output/real_india_ncbi/01_raw_genomes/ast_normalized.csv",
+    "force": false
+  },
+  "kmer": {
+    "enabled": true,
+    "k": 31,
+    "top_n": 1000
+  },
+  "card": {
+    "enabled": false
+  },
+  "training": {
+    "enabled": true,
+    "test_size": 0.2,
+    "random_state": 42,
+    "n_estimators": 300,
+    "min_samples_per_antibiotic": 10,
+    "antibiotics": [
+      "amoxicillin",
+      "ciprofloxacin",
+      "meropenem",
+      "imipenem",
+      "gentamicin",
+      "ceftriaxone",
+      "azithromycin",
+      "tetracycline"
+    ]
+  },
+  "evaluation": {
+    "enabled": true,
+    "target_accuracy": 0.75,
+    "cross_validation": 5
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "version": "0.4.0-auto",
+  "output_dir": "output/real_india_auto",
+  "download": {
+    "enabled": true,
+    "source": "auto",
+    "auto": {
+      "genomeindia": {
+        "enabled": false,
+        "base_url": "https://genomeindia.org",
+        "login_url": "https://genomeindia.org/login",
+        "metadata_url": "https://genomeindia.org/path/to/metadata.csv",
+        "output_dir": "data/genomeindia",
+        "username_env": "GENOMEINDIA_USER",
+        "password_env": "GENOMEINDIA_PASS",
+        "login_payload": {
+          "username": "{username}",
+          "password": "{password}"
+        },
+        "taxonomy_column": "organism",
+        "taxonomy_contains": [
+          "bacteria"
+        ],
+        "genome_id_column": "genome_id",
+        "fasta_url_column": "fasta_url",
+        "max_genomes": 150
+      },
+      "ncbi": {
+        "enabled": true,
+        "email": "divyansh.nagda@example.com",
+        "country": "India",
+        "limit_per_organism": 50,
+        "organisms": [
+          "Escherichia coli",
+          "Klebsiella pneumoniae",
+          "Staphylococcus aureus",
+          "Acinetobacter baumannii",
+          "Pseudomonas aeruginosa",
+          "Enterococcus faecium"
+        ]
+      },
+      "patric": {
+        "enabled": true,
+        "country": "India",
+        "limit_per_organism": 50,
+        "fetch_sequences": true,
+        "max_retries": 4,
+        "backoff_seconds": 2.0,
+        "timeout_seconds": 45,
+        "genera": [
+          "Escherichia",
+          "Klebsiella",
+          "Staphylococcus",
+          "Acinetobacter",
+          "Pseudomonas",
+          "Enterococcus"
+        ]
+      }
+    }
+  },
+  "prepare_real_data": {
+    "enabled": true,
+    "ast_csv": "output/real_india_auto/01_raw_genomes/combined_ast_data.csv",
+    "sequence_dir": "output/real_india_auto/01_raw_genomes/sequences",
+    "output_metadata_csv": "output/real_india_auto/01_raw_genomes/metadata_real.csv",
+    "output_quality_report_json": "output/real_india_auto/01_raw_genomes/metadata_quality_report.json",
+    "output_ast_normalized_csv": "output/real_india_auto/01_raw_genomes/ast_normalized.csv",
+    "force": false
+  },
+  "kmer": {
+    "enabled": true,
+    "k": 31,
+    "top_n": 1000
+  },
+  "card": {
+    "enabled": false,
+    "identity_threshold": 80.0,
+    "coverage_threshold": 70.0
+  },
+  "training": {
+    "enabled": true,
+    "test_size": 0.2,
+    "random_state": 42,
+    "n_estimators": 300,
+    "min_samples_per_antibiotic": 10,
+    "antibiotics": [
+      "amoxicillin",
+      "amoxicillin_clavulanic_acid",
+      "ampicillin",
+      "azithromycin",
+      "ceftriaxone",
+      "ciprofloxacin",
+      "clindamycin",
+      "erythromycin",
+      "gentamicin",
+      "imipenem",
+      "levofloxacin",
+      "meropenem",
+      "nitrofurantoin",
+      "tetracycline",
+      "trimethoprim_sulfamethoxazole"
+    ]
+  },
+  "evaluation": {
+    "enabled": true,
+    "target_accuracy": 0.85,
+    "cross_validation": 5
+  }
+}

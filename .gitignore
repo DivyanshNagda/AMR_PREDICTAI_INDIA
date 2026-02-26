@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/demo/
+data/patric_india/
+data/card/
+models/trained/
+models/evaluation/
+output/
+temp/
+data/ncbi_india/
+data/manual_ast_curation/
+data/final_india/
+data/patric_india_test/
+src/amr_predictai_india.egg-info/

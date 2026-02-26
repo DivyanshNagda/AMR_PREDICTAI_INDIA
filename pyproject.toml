@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amr-predictai-india"
+version = "0.4.0"
+description = "Baseline AMR prediction from bacterial FASTA sequences."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Divyansh Nagda" }
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "pandas>=2.2.0",
+  "scikit-learn>=1.4.0",
+  "joblib>=1.3.0",
+  "biopython>=1.83",
+  "requests>=2.32.0",
+  "streamlit>=1.42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+amr-train = "amr_predictai.cli.amr_train:main"
+amr-predict = "amr_predictai.cli.amr_predict:main"
+amr-pipeline = "amr_predictai.pipeline:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

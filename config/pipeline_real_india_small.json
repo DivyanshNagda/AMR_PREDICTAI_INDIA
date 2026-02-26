@@ -1,0 +1,53 @@
+{
+  "version": "0.4.0-small",
+  "output_dir": "output/real_india_small",
+  "download": {
+    "enabled": false,
+    "source": "patric",
+    "genera": [
+      "Escherichia",
+      "Klebsiella"
+    ],
+    "country": "India",
+    "limit_per_organism": 25,
+    "fetch_sequences": true
+  },
+  "prepare_real_data": {
+    "enabled": true,
+    "ast_csv": "data/patric_india/combined_ast_data.csv",
+    "sequence_dir": "data/patric_india/sequences",
+    "output_metadata_csv": "data/patric_india/metadata_real_small.csv",
+    "output_quality_report_json": "data/patric_india/metadata_quality_report_small.json",
+    "output_ast_normalized_csv": "data/patric_india/ast_normalized_small.csv",
+    "force": false
+  },
+  "kmer": {
+    "enabled": true,
+    "k": 11,
+    "top_n": 600
+  },
+  "card": {
+    "enabled": false,
+    "identity_threshold": 80.0,
+    "coverage_threshold": 70.0
+  },
+  "training": {
+    "enabled": true,
+    "test_size": 0.2,
+    "random_state": 42,
+    "n_estimators": 200,
+    "min_samples_per_antibiotic": 8,
+    "antibiotics": [
+      "amoxicillin",
+      "ciprofloxacin",
+      "meropenem",
+      "imipenem",
+      "gentamicin"
+    ]
+  },
+  "evaluation": {
+    "enabled": true,
+    "target_accuracy": 0.8,
+    "cross_validation": 5
+  }
+}

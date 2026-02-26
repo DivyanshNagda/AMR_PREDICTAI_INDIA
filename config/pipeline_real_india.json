@@ -1,0 +1,81 @@
+{
+  "version": "0.4.0-real",
+  "output_dir": "output/real_india_v1",
+  "download": {
+    "enabled": false,
+    "source": "patric",
+    "genera": [
+      "Escherichia",
+      "Klebsiella",
+      "Staphylococcus",
+      "Acinetobacter",
+      "Pseudomonas",
+      "Enterococcus"
+    ],
+    "country": "India",
+    "limit_per_organism": 100,
+    "fetch_sequences": true
+  },
+  "prepare_real_data": {
+    "enabled": true,
+    "ast_csv": "data/patric_india/combined_ast_data.csv",
+    "sequence_dir": "data/patric_india/sequences",
+    "output_metadata_csv": "data/patric_india/metadata_real.csv",
+    "output_quality_report_json": "data/patric_india/metadata_quality_report.json",
+    "output_ast_normalized_csv": "data/patric_india/ast_normalized.csv",
+    "force": false
+  },
+  "kmer": {
+    "enabled": true,
+    "k": 31,
+    "top_n": 1000
+  },
+  "card": {
+    "enabled": false,
+    "identity_threshold": 80.0,
+    "coverage_threshold": 70.0,
+    "evalue": 1e-10,
+    "max_target_seqs": 10,
+    "num_threads": 4
+  },
+  "training": {
+    "enabled": true,
+    "model_type": "random_forest",
+    "test_size": 0.2,
+    "random_state": 42,
+    "n_estimators": 300,
+    "min_samples_per_antibiotic": 10,
+    "antibiotics": [
+      "amoxicillin",
+      "amoxicillin_clavulanic_acid",
+      "ampicillin",
+      "azithromycin",
+      "ceftriaxone",
+      "ciprofloxacin",
+      "clindamycin",
+      "erythromycin",
+      "gentamicin",
+      "imipenem",
+      "levofloxacin",
+      "meropenem",
+      "nitrofurantoin",
+      "tetracycline",
+      "trimethoprim_sulfamethoxazole"
+    ]
+  },
+  "evaluation": {
+    "enabled": true,
+    "target_accuracy": 0.85,
+    "cross_validation": 5,
+    "metrics": [
+      "accuracy",
+      "precision_macro",
+      "recall_macro",
+      "f1_macro",
+      "precision_weighted",
+      "recall_weighted",
+      "f1_weighted",
+      "auroc"
+    ]
+  }
+}

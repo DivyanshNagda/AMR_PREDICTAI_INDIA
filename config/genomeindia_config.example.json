@@ -1,0 +1,19 @@
+{
+  "base_url": "https://genomeindia.org",
+  "login_url": "https://genomeindia.org/login",
+  "metadata_url": "https://genomeindia.org/path/to/metadata.csv",
+  "output_dir": "data/genomeindia",
+  "username_env": "GENOMEINDIA_USER",
+  "password_env": "GENOMEINDIA_PASS",
+  "login_payload": {
+    "username": "{username}",
+    "password": "{password}"
+  },
+  "taxonomy_column": "organism",
+  "taxonomy_contains": [
+    "bacteria"
+  ],
+  "genome_id_column": "genome_id",
+  "fasta_url_column": "fasta_url",
+  "max_genomes": 150
+}

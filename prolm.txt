@@ -1,0 +1,265 @@
+AMR-PredictAI India - Project Reality Document
+Version: 2026-02-26
+Author context: Divyansh + CREINT workflow
+
+====================================================================
+1) PROJECT KYA HAI (END-TO-END)
+====================================================================
+
+Project name:
+AMR-PredictAI India
+
+Core idea:
+Bacterial genome sequence (FASTA) se pathogen aur antibiotic resistance
+prediction nikalna, taaki doctor/lab team ko early decision-support mile.
+
+Long-term vision:
+- Fast AMR insight (software-side minutes)
+- Open-source reproducible pipeline
+- India-focused strain behavior understanding
+- Low-cost workflow (PC-based)
+
+Important compliance reality:
+Ye abhi research prototype hai.
+Ye standalone approved clinical diagnostic nahi hai.
+
+====================================================================
+2) ORIGINAL GOAL VS CURRENT STAGE
+====================================================================
+
+Original intent:
+- End-to-end automated pipeline banana
+- Real data ingest + model train + evaluation + release artifacts
+- Honest measurable reporting
+
+Current stage:
+- Engineering infrastructure strong hai (pipeline, scripts, reports, release bundle)
+- Data/label quality abhi final clinical-grade nahi hai
+- Isliye AMR accuracy target (95%+) achieve nahi hua
+
+Summary:
+Project fail nahi hua.
+Project "working prototype + evaluation framework ready" stage me hai.
+
+====================================================================
+3) PURE PIPELINE KA FLOW
+====================================================================
+
+A) Data collection:
+1. NCBI genome collection (working, retry + resume support)
+2. PATRIC/BV-BRC AST + sequence (intermittent/unreliable availability)
+3. GenomeIndia support added (configurable), but access practical blocker
+
+B) Label pipeline:
+1. Strict phenotype mapping to S/I/R
+2. AST long-format normalization
+3. Metadata builder with genome_id + sequence_file + ab_* columns
+4. Quality report generation
+
+C) Model training:
+1. k-mer feature extraction
+2. Optional CARD feature integration
+3. Per-antibiotic RandomForest models
+4. Holdout + CV metrics
+
+D) Evaluation/release:
+1. evaluation_report.json
+2. evaluation_summary.json
+3. markdown report
+4. release bundle with model + metrics + notes
+
+====================================================================
+4) ABHI TAK KYA COMPLETE HUA
+====================================================================
+
+1. Script ecosystem ready:
+- collect_ncbi.py
+- collect_patric_india.py
+- collect_patric_india_resilient.py
+- collect_genomeindia.py
+- build_real_metadata.py
+- curate_ast_from_literature.py
+- autolabel_ast_bootstrap.py
+- generate_evaluation_report.py
+
+2. Pipeline configs ready:
+- pipeline_real_india.json
+- pipeline_real_india_small.json
+- pipeline_real_india_auto.json
+- pipeline_real_india_ncbi.json
+- pipeline_real_india_ncbi_bootstrap_fastcomplete.json
+
+3. Current local data state (latest):
+- NCBI metadata rows: ~210
+- NCBI FASTA files: ~210
+
+4. End-to-end run complete (fastcomplete bootstrap run):
+- metadata build done
+- k-mer extraction done
+- model training done
+- evaluation done
+- release artifacts generated
+
+5. Testing status:
+- pytest passing (9 tests)
+
+====================================================================
+5) CURRENT PERFORMANCE SNAPSHOT (IMPORTANT)
+====================================================================
+
+Latest fastcomplete measured output (bootstrap label run):
+- Antibiotics evaluated: 4
+- Average holdout accuracy: 46.875%
+- Best holdout: 62.5% (ab_meropenem)
+- Target met: false
+
+Interpretation:
+- Pipeline operational proof mil gaya
+- High AMR performance claim justify nahi hota
+
+====================================================================
+6) 95%+ ACCURACY KO ROKNE WALI REAL PROBLEMS
+====================================================================
+
+Problem 1: Label quality problem (most critical)
+- Real hospital-grade AST labels sufficient quantity me nahi hain
+- Bootstrap/heuristic labels se high-trust model nahi banega
+- Synthetic-like labels model ko true biology nahi sikhaate
+
+Problem 2: Sample size insufficient for robust AMR modeling
+- Per antibiotic effective sample count low hai
+- 3-class (S/I/R) modeling me har class ka enough representation chahiye
+- Minority class unstable hoti hai -> model error high
+
+Problem 3: Class imbalance
+- R/S/I distribution uneven hai
+- I class usually sparse hoti hai
+- Accuracy metric misleading ho sakti hai without robust class coverage
+
+Problem 4: Data-source instability
+- PATRIC endpoint issues (5xx/503)
+- GenomeIndia access constraints
+- Automated large clean labeled pool reliable nahi banta
+
+Problem 5: Scope too broad too early
+- Multi-pathogen + multi-antibiotic + S/I/R simultaneously
+- 95%+ usually tab possible hota hai jab narrow task ho
+  (single pathogen, single antibiotic family, binary classification)
+
+Problem 6: Leakage-safe generalization still hard
+- Random split me accuracy inflated dikh sakti hai
+- Real deployment-like split (time/site/lineage) me performance drop hota hai
+
+Problem 7: Feature-signal mismatch
+- k-mer only approach har antibiotic ke mechanism ko equally capture nahi karta
+- Mechanism-specific features (genes/SNPs/MIC context) ki need hoti hai
+
+Problem 8: Clinical noise and metadata inconsistency
+- Different standards (CLSI/EUCAST versions)
+- Different lab methods and breakpoints
+- Same antibiotic labels cross-dataset inconsistent ho sakte hain
+
+====================================================================
+7) KYA NAHI KARNA CHAHIYE (RED FLAGS)
+====================================================================
+
+1. Fake 95% ke liye leakage tricks use nahi karni
+2. Synthetic labels par clinical claim nahi karna
+3. Accuracy-only marketing avoid karna (without error-type analysis)
+4. Unverified generalization claims avoid karna
+
+====================================================================
+8) 95%+ TAK PAHUNCHNE KA REALISTIC PATH
+====================================================================
+
+Phase A: Scope tighten (2-4 weeks)
+1. 1 pathogen choose karo (example: E. coli ya K. pneumoniae)
+2. 1-2 antibiotics choose karo jaha phenotype signal strong ho
+3. Binary target use karo: R vs non-R (ya S vs non-S)
+
+Phase B: Label upgrade (4-8 weeks)
+1. >=500 real labeled isolates per target task
+2. Evidence-backed curation:
+   - PMID/reference
+   - breakpoint standard
+   - lab method metadata
+3. Conflicting labels drop karo
+
+Phase C: Modeling hardening (2-4 weeks)
+1. Strong baseline + tuned model (RF/XGB/LightGBM equivalent path)
+2. Calibration + threshold optimization
+3. Per-task model selection
+
+Phase D: Evaluation hardening (2-3 weeks)
+1. Holdout + CV + temporal/site-aware split
+2. Metrics:
+   - Accuracy
+   - F1
+   - Sensitivity/Specificity
+   - Error profile by class
+3. Confidence calibration check
+
+Phase E: Expansion
+1. Jab single-task 90-95 stable ho tab additional antibiotics add karo
+2. Fir multi-pathogen layering karo
+
+====================================================================
+9) 95% CLAIM KAB VALID HOGA
+====================================================================
+
+95% tab valid bolna chahiye jab:
+1. Real AST labels used (non-synthetic)
+2. Independent holdout/test me repeatably >=95
+3. Leakage-safe split use hua ho
+4. Same task definition clear ho:
+   - pathogen
+   - antibiotic
+   - label standard
+5. Report reproducible ho with artifacts
+
+====================================================================
+10) PROJECT KI STRONG CHEEZEN (JO READY HAIN)
+====================================================================
+
+1. End-to-end reproducible engineering stack ready
+2. Automation + retries + reporting framework ready
+3. Data normalization and quality audit framework ready
+4. Release artifact generation ready
+5. Honest evidence pipeline already in place
+
+Ye foundation strong hai.
+Ab accuracy jump ka bottleneck coding nahi, data+label quality hai.
+
+====================================================================
+11) EXACT NEXT ACTIONS (PRACTICAL)
+====================================================================
+
+1. NCBI pool lock:
+- Existing 210 genomes ko stable dataset snapshot mark karo
+
+2. Manual evidence curation sprint:
+- Top 100 genomes + 4 antibiotics se start
+- High-confidence real labels collect karo
+
+3. Re-train on real labels only:
+- Bootstrap labels ko separate rakho
+- Clinical claim files me include mat karo
+
+4. Task narrowing for 95 path:
+- Single pathogen, binary target run karo
+- Pehle wahi 95 chase karo
+
+5. Reporting discipline:
+- Har run ka config + data source + label origin mention karo
+
+====================================================================
+12) FINAL TRUTH
+====================================================================
+
+Project ka core engineering target achieve ho chuka hai.
+95%+ AMR accuracy ke liye ab primary kaam:
+"real, clean, sufficient, standardized labels".
+
+Without that, 95% ka number ya to unstable hoga ya scientifically invalid.
+With that, 95% selected tasks pe possible hai.
+
